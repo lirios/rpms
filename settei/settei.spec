@@ -13,6 +13,9 @@ BuildRequires:  rust >= 1.92
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  gcc-c++
+# The build script prefers a fast linker, GNU ld.bfd crashes (SIGSEGV)
+# when linking the cxx-qt binaries
+BuildRequires:  mold
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Network)
