@@ -44,6 +44,9 @@ if [ -e ${pkgdir}/.sourceinfo ]; then
         version=$(cat CMakeLists.txt | grep -E '\sVERSION "[0-9.]+"$' | perl -p -e 's@.+"([\d.]+)"$@$1@g')
     elif [ -f $qbs_filename ]; then
         version=$(cat $qbs_filename | grep 'property string version' | perl -p -e 's@.+"([\d.]+)"$@$1@g')
+    elif [ -f Cargo.toml ]; then
+        # [package] or [workspace.package]
+        version=$(grep -E '^version = "[0-9.]+"$' Cargo.toml | head -n 1 | perl -p -e 's@.+"([\d.]+)"$@$1@g')
     fi
     if [ -z "$version" ]; then
         echo "Failed to determine package version"
